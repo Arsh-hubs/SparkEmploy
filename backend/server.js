@@ -97,7 +97,9 @@ app.listen(PORT, () => {
   console.log(`🌐 Environment: ${process.env.NODE_ENV}`);
   console.log(`🔗 MongoDB: ${process.env.MONGODB_URI}`);
   console.log(`👥 Client URL: ${process.env.CLIENT_URL}`);
-  console.log(`📍 Server URL: http://localhost:${PORT}`);
+  // Prefer provider-supplied external URL (Render sets RENDER_EXTERNAL_URL)
+  const serverUrl = process.env.RENDER_EXTERNAL_URL || process.env.SERVER_URL || `http://localhost:${PORT}`;
+  console.log(`📍 Server URL: ${serverUrl}`);
   console.log('\n📋 Available API Endpoints:');
   console.log('   🔐 Auth: /api/auth');
   console.log('   🎓 Students: /api/students');
